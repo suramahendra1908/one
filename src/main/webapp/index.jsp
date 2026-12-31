@@ -1,273 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ShopEase - Online Shopping Store</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazaar Basket</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14281f;--mute:#5b6e65;--line:#d5e0da;--brand:#0b6b4a;--on:#fff;--pop:#ffc43d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a15;--card:#17261f;--ink:#e6f0ea;--mute:#9db1a7;--line:#2b4036;--brand:#5fd3a6;--on:#08251a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 16px}
+h1{font-size:1.5rem;margin:0;margin-right:auto}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}
+.primary{background:var(--brand);color:var(--on);border-color:var(--brand);font-weight:600}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pic{font-size:64px;text-align:center;background:var(--bg);border-radius:8px;padding:12px}
+.item button{margin-top:auto}
+small{color:var(--mute)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(420px,94vw);max-height:85vh}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+.row span:first-child{flex:1}
+form input{width:100%;margin-bottom:8px}
+</style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-<header class="header">
-
-    <a href="#" class="logo">Shop<span>Ease.</span></a>
-
-    <nav class="navbar">
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="header-right">
-        <button class="cart-btn" id="open-cart">
-            🛒 Cart <span id="cart-count">0</span>
-        </button>
-    </div>
-
+<header>
+  <h1>Bazaar Basket</h1>
+  <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+  <select id="cat" aria-label="Category"></select>
+  <button class="primary" id="open">Cart (<span id="count">0</span>)</button>
 </header>
-
-
-<!-- HERO SECTION -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <p class="subtitle">WELCOME TO SHOPEASE</p>
-
-        <h1>Discover Your<br>
-            Favorite Products</h1>
-
-        <p>
-            Shop the latest fashion, electronics,
-            accessories and more at amazing prices.
-        </p>
-
-        <a href="#products" class="btn">Shop Now</a>
-
-    </div>
-
-</section>
-
-
-<!-- FEATURES -->
-<section class="features">
-
-    <div class="feature">
-        <h3>🚚 Free Delivery</h3>
-        <p>On eligible orders</p>
-    </div>
-
-    <div class="feature">
-        <h3>🔒 Secure Payment</h3>
-        <p>Safe checkout</p>
-    </div>
-
-    <div class="feature">
-        <h3>⭐ Quality Products</h3>
-        <p>Great shopping experience</p>
-    </div>
-
-    <div class="feature">
-        <h3>📞 Customer Support</h3>
-        <p>We're here to help</p>
-    </div>
-
-</section>
-
-
-<!-- PRODUCTS -->
-<section class="products-section" id="products">
-
-    <div class="section-heading">
-        <p>OUR COLLECTION</p>
-        <h2>Featured Products</h2>
-    </div>
-
-    <div class="shop-controls">
-
-        <input
-            type="text"
-            id="search"
-            placeholder="Search products..."
-        >
-
-        <select id="category-filter">
-            <option value="all">All Categories</option>
-            <option value="fashion">Fashion</option>
-            <option value="electronics">Electronics</option>
-            <option value="accessories">Accessories</option>
-        </select>
-
-    </div>
-
-    <div class="product-container" id="product-list">
-
-        <!-- Products generated using JavaScript -->
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-    <div class="about-content">
-
-        <p>ABOUT US</p>
-
-        <h2>Shopping Made Easy</h2>
-
-        <p>
-            ShopEase is your online shopping destination.
-            Explore a wide range of products, enjoy a simple
-            shopping experience and discover great deals.
-        </p>
-
-        <a href="#products" class="btn">Explore Products</a>
-
-    </div>
-
-</section>
-
-
-<!-- NEWSLETTER -->
-<section class="newsletter">
-
-    <h2>Subscribe to Our Newsletter</h2>
-
-    <p>Get updates about new products and offers.</p>
-
-    <form id="newsletter-form">
-        <input
-            type="email"
-            placeholder="Enter your email"
-            required
-        >
-
-        <button type="submit">Subscribe</button>
-    </form>
-
-</section>
-
-
-<!-- FOOTER -->
-<footer id="contact">
-
-    <div class="footer-content">
-
-        <div>
-            <h2>ShopEase.</h2>
-            <p>Your favorite online shopping destination.</p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#about">About</a>
-        </div>
-
-        <div>
-            <h3>Contact</h3>
-            <p>Email: support@shopease.com</p>
-            <p>Phone: +91 9876543210</p>
-        </div>
-
-    </div>
-
-    <p class="copyright">
-        © 2026 ShopEase. All rights reserved.
-    </p>
-
-</footer>
-
-
-<!-- CART SIDEBAR -->
-<div class="overlay" id="overlay"></div>
-
-<aside class="cart-sidebar" id="cart-sidebar">
-
-    <div class="cart-header">
-        <h2>Your Shopping Cart</h2>
-        <button id="close-cart" class="close-btn">✕</button>
-    </div>
-
-    <div id="cart-items"></div>
-
-    <div class="cart-footer">
-
-        <div class="total">
-            <span>Total:</span>
-            <strong id="cart-total">₹0</strong>
-        </div>
-
-        <button class="checkout-btn" id="checkout-btn">
-            Proceed to Checkout
-        </button>
-
-    </div>
-
-</aside>
-
-
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="checkout-modal">
-
-    <div class="modal-content">
-
-        <button class="close-modal" id="close-checkout">✕</button>
-
-        <h2>Checkout</h2>
-
-        <form id="checkout-form">
-
-            <input
-                type="text"
-                placeholder="Full Name"
-                required
-            >
-
-            <input
-                type="email"
-                placeholder="Email Address"
-                required
-            >
-
-            <input
-                type="tel"
-                placeholder="Phone Number"
-                required
-            >
-
-            <textarea
-                placeholder="Delivery Address"
-                required
-            ></textarea>
-
-            <select required>
-                <option value="">Select Payment Method</option>
-                <option value="cod">Cash on Delivery</option>
-            </select>
-
-            <button type="submit" class="btn">
-                Place Order
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-<script src="script.js"></script>
-
+<main><div id="grid"></div></main>
+<dialog id="dlg" aria-label="Cart"><div id="body"></div><button id="close">Close</button></dialog>
+<script>
+const products=[
+ [1,"Headphones","Electronics",1499,"🎧"],[2,"Smart watch","Electronics",2499,"⌚"],
+ [3,"Running shoes","Fashion",1999,"👟"],[4,"Backpack","Fashion",999,"🎒"],
+ [5,"Sunglasses","Fashion",599,"🕶️"],[6,"Coffee mug","Home",249,"☕"],
+ [7,"Desk lamp","Home",799,"💡"],[8,"Notebook set","Home",199,"📓"]
+].map(([id,name,cat,price,icon])=>({id,name,cat,price,icon}));
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+n.toLocaleString("en-IN");
+let cart={};
+try{cart=JSON.parse(localStorage.getItem("cart"))||{}}catch(e){}
+
+["All",...new Set(products.map(p=>p.cat))].forEach(c=>$("cat").add(new Option(c)));
+
+function showGrid(){
+  const q=$("q").value.trim().toLowerCase(),c=$("cat").value;
+  const list=products.filter(p=>(c==="All"||p.cat===c)&&p.name.toLowerCase().includes(q));
+  $("grid").innerHTML=list.map(p=>`<div class="item"><div class="pic">${p.icon}</div>
+    <b>${p.name}</b><small>${p.cat}</small><span>${money(p.price)}</span>
+    <button class="primary" data-add="${p.id}">Add to cart</button></div>`).join("")
+    ||"<p>No products match. Try another word or category.</p>";
+}
+function save(){
+  try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}
+  $("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+const total=()=>products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
+function showCart(){
+  const rows=products.filter(p=>cart[p.id]).map(p=>`<div class="row"><span>${p.icon} ${p.name}<br><small>${money(p.price)}</small></span>
+    <button data-dec="${p.id}" aria-label="Remove one">−</button>${cart[p.id]}<button data-add="${p.id}" aria-label="Add one">+</button></div>`).join("");
+  $("body").innerHTML="<h2>Your cart</h2>"+(rows?rows+`<h3>Total: ${money(total())}</h3>
+    <form id="order"><input required placeholder="Full name" aria-label="Full name">
+    <input required placeholder="Address" aria-label="Address">
+    <input required pattern="[0-9]{10}" inputmode="numeric" placeholder="10-digit phone" aria-label="Phone">
+    <p><small>Demo only: no payment is taken and nothing is sent.</small></p>
+    <button class="primary">Place order</button></form>`:"<p>Your cart is empty. Add a product to get started.</p>");
+}
+document.addEventListener("click",e=>{
+  const {add,dec}=e.target.dataset;
+  if(add)cart[add]=(cart[add]||0)+1;
+  else if(dec){if(--cart[dec]<1)delete cart[dec]}
+  else return;
+  save();
+  if($("dlg").open)showCart();
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=total();cart={};save();
+  $("body").innerHTML=`<h2>Order placed</h2><p>Your demo order of ${money(t)} is confirmed.</p>`;
+});
+$("open").onclick=()=>{showCart();$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+$("q").oninput=$("cat").onchange=showGrid;
+showGrid();save();
+</script>
 </body>
 </html>
